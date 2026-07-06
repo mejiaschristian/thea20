@@ -5,10 +5,19 @@ const carousel = new bootstrap.Carousel(myCarousel, {
 
 const cakeScene = document.getElementById("cakeScene");
 const cakeBtn = document.getElementById("cakeBtn");
-const audio = new Audio("hbd-cat.mp3");
-audio.play();
+const audio = document.getElementById("hbdAudio");
 audio.volume = 0.2;
-audio.loop = true;
+
+// Unmute and play on first user interaction
+function unmuteAudio() {
+    audio.muted = false;
+    audio.play().catch((err) => console.log("Audio playback:", err));
+    document.removeEventListener("click", unmuteAudio);
+    document.removeEventListener("touchstart", unmuteAudio);
+}
+
+document.addEventListener("click", unmuteAudio);
+document.addEventListener("touchstart", unmuteAudio);
 
 // Floating balloons
 const balloonEmojis = ["🎈", "🎈", "🎈"];
