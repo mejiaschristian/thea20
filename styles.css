@@ -1,0 +1,221 @@
+:root {
+    --pink: #ff6fa5;
+    --pink-deep: #e0498a;
+    --lavender: #b892ff;
+    --gold: #ffd66b;
+    --cream: #fff8f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ffe3ef 0%, #f3e7ff 50%, #fff0e0 100%);
+    overflow-x: hidden;
+    position: relative;
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 3rem;
+    animation: floatUp linear infinite;
+    opacity: 0.9;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-50vh) rotate(8deg);
+    }
+    100% {
+        transform: translateY(-110vh) rotate(-8deg);
+    }
+}
+
+.main-card {
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(10px);
+    border-radius: 32px;
+    box-shadow: 0 20px 60px rgba(224, 73, 138, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 3rem 2.5rem;
+    max-width: 900px;
+    margin: 1rem auto;
+    text-align: center;
+    animation: cardIn 1s ease-out;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.eyebrow {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--pink-deep);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.title {
+    font-family: "Playfair Display", serif;
+    font-size: 3rem;
+    color: #6a2e5c;
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+}
+
+.title .num {
+    color: var(--pink-deep);
+    position: relative;
+    display: inline-block;
+}
+
+.name-display {
+    margin: 1rem;
+    font-family: "Playfair Display", serif;
+    font-size: 2.2rem;
+    color: var(--pink-deep);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.4rem;
+}
+.name-display::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--lavender));
+    border-radius: 3px;
+}
+
+.message {
+    font-size: 1.05rem;
+    color: #5a4a55;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.btn-cake {
+    background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+    border: none;
+    color: white;
+    padding: 0.75rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 20px rgba(224, 73, 138, 0.35);
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+.btn-cake:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(224, 73, 138, 0.45);
+    color: white;
+}
+
+.cake-scene {
+    display: none;
+    margin-top: 2rem;
+    animation: fadeIn 0.6s ease;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.cake {
+    font-size: 5rem;
+    position: relative;
+}
+
+.heart-row {
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+}
+.heart-row span {
+    display: inline-block;
+    animation: pulse 1.4s infinite;
+}
+.heart-row span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.heart-row span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+.footer-note {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: #9a7d92;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #b892ff;
+    margin-top: -1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Carousel styling - equal image heights */
+.carousel-inner {
+    margin: 0 auto;
+    width: 400px;
+    height: 300px;
+}
+
+.carousel-item {
+    height: 100%;
+    width: 100%;
+}
+
+.carousel-item img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
